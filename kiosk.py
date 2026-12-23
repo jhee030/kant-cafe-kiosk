@@ -2,23 +2,27 @@
 # TODO를 1번부터 순서대로 채워 보세요. 자세한 설명은 README.md에 있습니다.
 
 menus = [
-    {"id": 1, "name": "아메리카노", "price": 3000},
-    {"id": 2, "name": "라떼", "price": 4500},
-    {"id": 3, "name": "쿠키", "price": 2500},
-    {"id": 4, "name": "케이크", "price": 6500},
+    {"id": 1, "name": "☕️아메리카노", "price": 3000},
+    {"id": 2, "name": "🥤라떼", "price": 4500},
+    {"id": 3, "name": "🍪쿠키", "price": 2500},
+    {"id": 4, "name": "🍰케이크", "price": 6500},
 ]
 
 cart = []  # 주문 내역을 담을 리스트
 
-print("=== 카페 키오스크 ===")
+print("\n===== 카페 키오스크 =====")
+
+# ADDITIONAL 1. 환영 문구 보여주기.
+print("\n🎄 Welcome 🎄\n")
+
 
 # TODO 1. for문으로 menus를 돌면서 메뉴판을 출력하세요.
+print("0. 결제하기")
 for menu in menus:
     print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
-print("0. 결제하기")
 
 while True:
-    choice = int(input("메뉴 번호: "))
+    choice = int(input("\n메뉴 번호: "))
 
     # TODO 2. choice가 0이면 반복문을 종료하세요.
     if choice == 0:
