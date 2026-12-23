@@ -67,3 +67,7 @@ else:
     print(f"합계: {total_all_price}원")
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+if total_all_price >= 10000:
+    print(f"할인: -{int(total_all_price*0.1)}원")
+    total_all_price *= 0.9
+    print(f"결제 금액: {int(total_all_price)}원")
