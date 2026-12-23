@@ -69,3 +69,5 @@ if total_all_price >= 10000:
     print(f"할인: -{int(total_all_price*0.1)}원")
     total_all_price *= 0.9
     print(f"결제 금액: {int(total_all_price)}원")
+else:
+    print(f"결제 금액: {total_all_price}원")
