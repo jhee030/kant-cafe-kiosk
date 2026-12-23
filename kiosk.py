@@ -21,6 +21,8 @@ while True:
     choice = int(input("메뉴 번호: "))
 
     # TODO 2. choice가 0이면 반복문을 종료하세요.
+    if choice == 0:
+        break
 
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
     selected = None
