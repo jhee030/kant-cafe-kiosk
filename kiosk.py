@@ -39,6 +39,10 @@ while True:
     # TODO 5. 수량을 입력받으세요.
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
+    num = int(input("수량: "))
+    if num < 1:
+        print("수량은 1개 이상이어야 합니다.")
+        continue
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
