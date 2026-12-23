@@ -46,6 +46,10 @@ while True:
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
+    for menu in menus:
+        if selected == menu['id']:
+            cart.append({"name": menu['name'], "price": menu['price'], "count": num})
+    print(cart)
 
     break  # TODO 1~6을 모두 완성한 뒤 이 줄을 지우세요. (무한 루프 방지용)
 
