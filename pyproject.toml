@@ -1,0 +1,17 @@
+[project]
+name = "kant-cafe-kiosk"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jhee", email = "162330742+jhee030@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+kant-cafe-kiosk = "kant_cafe_kiosk:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
