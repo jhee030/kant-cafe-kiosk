@@ -51,6 +51,10 @@ if enter == "Y":
         # TODO 5. 수량을 입력받으세요.
         #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
         #         메뉴 번호 입력으로 돌아가세요.
+        if menus[selected-1]['stock'] == 0: # 원래는 밑에서 품절 처리를 했는데, 수량을 입력받기 전에 이미 그 메뉴가 재고가 0이면 품절임을 출력하도록 바꿈.
+            print(f"🚨품절🚨 다른 메뉴를 선택해주세요.")
+            continue
+
         num = int(input("수량: "))
         if num < 1:
             print("수량은 1개 이상이어야 합니다.")
@@ -64,19 +68,14 @@ if enter == "Y":
 
         # TODO 9(도전과제 1). 같은 메뉴를 여러 번 주문하면 영수증에 한 줄로 합쳐서 출력하세요.
         found = None # 방금 고른 내역이 중복되는지 매번 검사한다
-        for cartitem in cart: # 여기선 내가 선택한 번호가 이미 cart 안에 있는지, 즉 같은 메뉴를 주문한 이력이 있는지 확인만.
+        for cartitem in cart: # 내가 선택한 번호가 이미 cart 안에 있는지, 즉 같은 메뉴를 주문한 이력이 있는지 확인하는 for문
             if selected == cartitem['id']: # 같은 메뉴를 주문한 이력이 있으면
-                if num <= cart[selected-1]['stock']: # 주문 수량이 현재 재고 수량과 같거나 작을 때만,
                     found = cartitem # found 안에 그 메뉴 아이디를 지닌 내역의 값을 넣는다.
                     cartitem['count'] += num
-                    cartitem['stock'] -= num
-                elif num > cart[selected-1]['stock']:
-                    print(f"🚨품절🚨\n다시 주문해주세요.")
-                    continue
     
         if found is None: # 같은 메뉴를 주문한 이력이 없으면 (이 메뉴를 처음 주문할 때)
-            cart.append({"id": menus[selected-1]['id'], "name": menus[selected-1]['name'], "price": menus[selected-1]['price'], "count": num, "stock": menus[selected-1]['stock']}) # cart에 추가
-            cart[selected-1]['stock'] -= num # 내가 첫 주문에서 입력한 수량을, 전체 stock 수량에서 뺀 값을 저장한다.
+            cart.append({"id": menus[selected-1]['id'], "name": menus[selected-1]['name'], "price": menus[selected-1]['price'], "count": num}) # cart에 추가
+        menus[selected-1]['stock'] -= num # 내가 첫 주문에서 입력한 수량을, 전체 stock 수량에서 뺀 값을 저장한다. +원래 라떼 2번을 가장 먼저 하면 오류가 났었음. 근데 이 경우에선 메뉴판 자체에서 작동하니까 추가 주문 대응에도 좋고 라떼 오류도 사라진다!
 
 
         
