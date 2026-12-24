@@ -1,11 +1,12 @@
 # 카페 키오스크 만들기
 # TODO를 1번부터 순서대로 채워 보세요. 자세한 설명은 README.md에 있습니다.
 
+# TODO 10(도전과제 2). 메뉴마다 재고를 추가하고, 재고보다 많이 주문하면 안내 문구를 출력하세요.
 menus = [
-    {"id": 1, "name": "☕️아메리카노", "price": 3000},
-    {"id": 2, "name": "🥤라떼", "price": 4500},
-    {"id": 3, "name": "🍪쿠키", "price": 2500},
-    {"id": 4, "name": "🍰케이크", "price": 6500},
+    {"id": 1, "name": "☕️아메리카노", "price": 3000, "stock": 8},
+    {"id": 2, "name": "🥤라떼", "price": 4500, "stock": 8},
+    {"id": 3, "name": "🍪쿠키", "price": 2500, "stock": 8},
+    {"id": 4, "name": "🍰케이크", "price": 6500, "stock": 8},
 ]
 
 cart = []  # 주문 내역을 담을 리스트
@@ -54,20 +55,28 @@ if enter == "Y":
         if num < 1:
             print("수량은 1개 이상이어야 합니다.")
             continue
+        elif num > menus[selected-1]['stock']:
+            print(f"🚨(현재 재고 수량 : {menus[selected-1]['stock']}개) 재고 초과입니다. 다시 주문해주세요.")
+            continue
 
         # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
         #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
-        # ADD 10. 같은 메뉴를 여러 번 주문하면 영수증에 한 줄로 합쳐서 출력하세요.
+        # TODO 9(도전과제 1). 같은 메뉴를 여러 번 주문하면 영수증에 한 줄로 합쳐서 출력하세요.
         found = None # 방금 고른 내역이 중복되는지 매번 검사한다
-        for carts in cart: # 여기선 내가 선택한 번호가 이미 cart 안에 있는지, 즉 같은 메뉴를 주문한 이력이 있는지 확인만.
-            if selected == carts['id']: # 같은 메뉴를 주문한 이력이 있으면
-                found = carts # found 안에 그 메뉴 아이디를 지닌 내역의 값을 넣는다.
+        for cartitem in cart: # 여기선 내가 선택한 번호가 이미 cart 안에 있는지, 즉 같은 메뉴를 주문한 이력이 있는지 확인만.
+            if selected == cartitem['id']: # 같은 메뉴를 주문한 이력이 있으면
+                if num <= cart[selected-1]['stock']: # 주문 수량이 현재 재고 수량과 같거나 작을 때만,
+                    found = cartitem # found 안에 그 메뉴 아이디를 지닌 내역의 값을 넣는다.
+                    cartitem['count'] += num
+                    cartitem['stock'] -= num
+                elif num > cart[selected-1]['stock']:
+                    print(f"🚨품절🚨\n다시 주문해주세요.")
+                    continue
     
         if found is None: # 같은 메뉴를 주문한 이력이 없으면 (이 메뉴를 처음 주문할 때)
-            cart.append({"id": menus[selected-1]['id'], "name": menus[selected-1]['name'], "price": menus[selected-1]['price'], "count": num}) # cart에 추가
-        else: # fonud가 비어 있지 않다 = 앞에서 중복 메뉴 주문 이력을 담고 있다, 수량만 더해지면 된다
-            found['count'] += num # 수량만 더해준다
+            cart.append({"id": menus[selected-1]['id'], "name": menus[selected-1]['name'], "price": menus[selected-1]['price'], "count": num, "stock": menus[selected-1]['stock']}) # cart에 추가
+            cart[selected-1]['stock'] -= num # 내가 첫 주문에서 입력한 수량을, 전체 stock 수량에서 뺀 값을 저장한다.
 
 
         
